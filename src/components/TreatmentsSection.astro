@@ -1,0 +1,596 @@
+---
+import { categorias, marqueeItems } from '../data/treatments';
+
+const WHATSAPP_URL = 'https://wa.me/5492646725551?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20tratamientos';
+
+const carouselData = Object.fromEntries(
+  categorias.map(c => [c.id, c.tratamientos])
+);
+---
+
+<section id="tratamientos" class="treatments-section">
+
+  <!-- Header -->
+  <div class="treatments-header">
+    <p class="section-label">Nuestros tratamientos</p>
+    <h2 class="h-xl treatments-title">
+      Cuidado integral, resultados reales.
+    </h2>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrapper treatments-marquee" aria-hidden="true">
+    {[0, 1, 2, 3].map(() => (
+      <div class="marquee-track">
+        {marqueeItems.map(item => (
+          <span class="marquee-item">
+            {item}
+            <span class="marquee-sep">· · ─ ·𖥸· ─ · ·</span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <!-- 3 Cards -->
+  <div class="cards-grid">
+    {categorias.map(cat => (
+      <div class="treatment-card">
+        <div class="card-top">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">
+            {cat.icono}
+          </span>
+          <span class="card-count">
+            {cat.tratamientos.length} {cat.tratamientos.length === 1 ? 'tratamiento' : 'tratamientos'}
+          </span>
+        </div>
+        <h3 class="card-title">{cat.nombre}</h3>
+        <p class="card-desc">{cat.descripcionCorta}</p>
+        <div class="card-actions">
+          <button
+            class="btn-ver"
+            data-open-carousel={cat.id}
+            aria-expanded="false"
+            aria-controls="carousel-panel"
+          >
+            Ver tratamientos
+          </button>
+          <a href="#contacto" class="btn-turno">Pedir turno</a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Carousel Panel -->
+  <div class="carousel-panel" id="carousel-panel" aria-hidden="true">
+    <div class="carousel-inner">
+
+      <!-- Header del panel -->
+      <div class="carousel-header">
+        <p class="carousel-category-label" id="carousel-category-label"></p>
+        <button class="carousel-close-btn" id="carousel-close" aria-label="Cerrar">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Track deslizante -->
+      <div class="carousel-wrap">
+        <button class="carousel-btn" id="carousel-prev" aria-label="Anterior" disabled>
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track"></div>
+        </div>
+
+        <button class="carousel-btn" id="carousel-next" aria-label="Siguiente">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Dots -->
+      <div class="carousel-dots" id="carousel-dots"></div>
+
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .treatments-section {
+    background-color: #f1ebe7;
+    padding: clamp(5rem, 10vw, 9rem) 0;
+    overflow: hidden;
+  }
+
+  .treatments-header {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 1024px) {
+    .treatments-header { padding: 0 5rem; }
+  }
+
+  .treatments-title {
+    color: #1a1c1c;
+    margin-top: 1rem;
+  }
+
+  /* ── Marquee ── */
+  .treatments-marquee {
+    margin-bottom: 3.5rem;
+    border-top: 1px solid #d1c5b4;
+    border-bottom: 1px solid #d1c5b4;
+    padding: 0.875rem 0;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-style: italic;
+    color: #020000;
+    white-space: nowrap;
+    padding-right: 1.25rem;
+  }
+  .marquee-sep {
+    color: #775a19;
+    font-style: normal;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* ── Cards Grid ── */
+  .cards-grid {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .cards-grid { padding: 0 5rem; }
+  }
+
+  /* ── Category Card ── */
+  .treatment-card {
+    background: #f3f3f4;
+    border: 1px solid #e8e8e8;
+    border-radius: 0.125rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .treatment-card:hover {
+    border-color: #d1c5b4;
+    box-shadow: 0 8px 32px rgba(119, 90, 25, 0.08);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-icon {
+    font-size: 1.75rem;
+    color: #775a19;
+  }
+
+  .card-count {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #7f7667;
+    background: #e8e8e8;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.125rem;
+  }
+
+  .card-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 600;
+    color: #1a1c1c;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .card-desc {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #4e4639;
+    margin: 0;
+    flex: 1;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-ver {
+    width: 100%;
+    padding: 0.8125rem 1.5rem;
+    background-color: #775a19;
+    color: #ffffff;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0.125rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+  }
+  .btn-ver:hover                     { background-color: #c5a059; }
+  .btn-ver[aria-expanded="true"]     { background-color: #1a1c1c; }
+
+  .btn-turno {
+    display: block;
+    width: 100%;
+    padding: 0.8125rem 1.5rem;
+    border: 1px solid #775a19;
+    color: #775a19;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0.125rem;
+    text-align: center;
+    transition: all 0.25s ease;
+  }
+  .btn-turno:hover {
+    background-color: #775a19;
+    color: #ffffff;
+  }
+
+  /* ── Carousel Panel ── */
+  .carousel-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .carousel-panel.open {
+    max-height: 1000px;
+  }
+
+  .carousel-inner {
+    max-width: 80rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem 1rem;
+  }
+  @media (min-width: 1024px) {
+    .carousel-inner { padding: 0 5rem 1rem; }
+  }
+
+  /* Panel header */
+  .carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .carousel-category-label {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #1a1c1c;
+    margin: 0;
+  }
+
+  .carousel-close-btn {
+    background: none;
+    border: 1px solid #d1c5b4;
+    border-radius: 0.125rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #4e4639;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .carousel-close-btn:hover {
+    background: #1a1c1c;
+    border-color: #1a1c1c;
+    color: #ffffff;
+  }
+  .carousel-close-btn .material-symbols-outlined { font-size: 1.125rem; }
+
+  /* Wrap + viewport + track */
+  .carousel-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .carousel-viewport {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    align-items: stretch;
+  }
+
+  /* Nav buttons */
+  .carousel-btn {
+    background: none;
+    border: 1px solid #d1c5b4;
+    border-radius: 0.125rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #1a1c1c;
+    transition: all 0.2s ease;
+  }
+  .carousel-btn:hover:not(:disabled) {
+    background: #775a19;
+    border-color: #775a19;
+    color: #ffffff;
+  }
+  .carousel-btn:disabled { opacity: 0.3; cursor: default; }
+  .carousel-btn .material-symbols-outlined { font-size: 1.125rem; }
+
+  /* Dots */
+  .carousel-dots {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Slide items (injected by JS, need :global) ── */
+  :global(.carousel-item) {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    :global(.carousel-item) { flex: 0 0 calc(50% - 0.75rem); }
+  }
+  @media (min-width: 1024px) {
+    :global(.carousel-item) { flex: 0 0 calc(33.333% - 1rem); }
+  }
+
+  :global(.treatment-slide-card) {
+    height: 100%;
+    background-color: #f3f3f4;
+    border: 1px solid #e8e8e8;
+    border-radius: 0.125rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  :global(.treatment-slide-card:hover) {
+    border-color: #d1c5b4;
+    box-shadow: 0 8px 32px rgba(119, 90, 25, 0.07);
+  }
+
+  :global(.slide-nombre) {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+    color: #1a1c1c;
+    margin: 0;
+    line-height: 1.2;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #d1c5b4;
+  }
+
+  :global(.slide-block) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+
+  :global(.slide-label) {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #775a19;
+    margin: 0;
+  }
+
+  :global(.slide-text) {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #4e4639;
+    margin: 0;
+  }
+
+  :global(.t-dot) {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #d1c5b4;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  :global(.t-dot.active) {
+    background: #775a19;
+    transform: scale(1.35);
+  }
+</style>
+
+<script define:vars={{ carouselData }}>
+  const panel      = document.getElementById('carousel-panel');
+  const track      = document.getElementById('carousel-track');
+  const viewport   = document.getElementById('carousel-viewport');
+  const prevBtn    = document.getElementById('carousel-prev');
+  const nextBtn    = document.getElementById('carousel-next');
+  const closeBtn   = document.getElementById('carousel-close');
+  const dotsEl     = document.getElementById('carousel-dots');
+  const labelEl    = document.getElementById('carousel-category-label');
+  const openBtns   = document.querySelectorAll('[data-open-carousel]');
+
+  let currentIdx = 0;
+  let openCat    = null;
+
+  function getVisible() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768)  return 2;
+    return 1;
+  }
+
+  function getItems() {
+    return track?.querySelectorAll('.carousel-item') ?? [];
+  }
+
+  function maxIdx() {
+    return Math.max(0, getItems().length - getVisible());
+  }
+
+  function goTo(index) {
+    const items = getItems();
+    currentIdx = Math.max(0, Math.min(index, maxIdx()));
+    const card = items[currentIdx];
+    if (card && track) {
+      track.style.transform = `translateX(-${card.offsetLeft}px)`;
+    }
+    updateButtons();
+    updateDots();
+  }
+
+  function updateButtons() {
+    if (prevBtn) prevBtn.disabled = currentIdx === 0;
+    if (nextBtn) nextBtn.disabled = currentIdx >= maxIdx();
+  }
+
+  function updateDots() {
+    dotsEl?.querySelectorAll('.t-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIdx);
+    });
+  }
+
+  function buildTrack(catId) {
+    const treatments = carouselData[catId] ?? [];
+
+    track.innerHTML = treatments.map(t => `
+      <div class="carousel-item">
+        <div class="treatment-slide-card">
+          <h4 class="slide-nombre">${t.nombre}</h4>
+          <div class="slide-block">
+            <p class="slide-label">¿De qué trata?</p>
+            <p class="slide-text">${t.descripcion}</p>
+          </div>
+          <div class="slide-block">
+            <p class="slide-label">Beneficio</p>
+            <p class="slide-text">${t.beneficio}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    track.style.transform = 'translateX(0)';
+    currentIdx = 0;
+
+    // Dots
+    dotsEl.innerHTML = treatments
+      .map((_, i) => `<button class="t-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Tratamiento ${i + 1}"></button>`)
+      .join('');
+    dotsEl.querySelectorAll('.t-dot').forEach(dot => {
+      dot.addEventListener('click', () => goTo(parseInt(dot.getAttribute('data-i') ?? '0')));
+    });
+
+    updateButtons();
+  }
+
+  function openCarousel(catId) {
+    buildTrack(catId);
+    openCat = catId;
+
+    const cardTitle = document.querySelector(`[data-open-carousel="${catId}"]`)
+      ?.closest('.treatment-card')?.querySelector('.card-title')?.textContent ?? '';
+    if (labelEl) labelEl.textContent = cardTitle;
+
+    panel?.classList.add('open');
+    panel?.setAttribute('aria-hidden', 'false');
+    openBtns.forEach(b =>
+      b.setAttribute('aria-expanded', b.getAttribute('data-open-carousel') === catId ? 'true' : 'false')
+    );
+
+    setTimeout(() => panel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+  }
+
+  function closeCarousel() {
+    panel?.classList.remove('open');
+    panel?.setAttribute('aria-hidden', 'true');
+    openBtns.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    openCat = null;
+  }
+
+  // Botones nav
+  prevBtn?.addEventListener('click', () => goTo(currentIdx - 1));
+  nextBtn?.addEventListener('click', () => goTo(currentIdx + 1));
+  closeBtn?.addEventListener('click', closeCarousel);
+
+  // Botones "Ver tratamientos"
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-open-carousel');
+      openCat === cat ? closeCarousel() : openCarousel(cat);
+    });
+  });
+
+  // Swipe táctil
+  let touchStartX = 0;
+  viewport?.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  viewport?.addEventListener('touchend', e => {
+    const delta = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(delta) < 40) return;
+    goTo(delta > 0 ? currentIdx + 1 : currentIdx - 1);
+  }, { passive: true });
+
+  // Teclado
+  document.addEventListener('keydown', e => {
+    if (!panel?.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft')  goTo(currentIdx - 1);
+    if (e.key === 'ArrowRight') goTo(currentIdx + 1);
+    if (e.key === 'Escape')     closeCarousel();
+  });
+
+  // Resize
+  window.addEventListener('resize', () => goTo(Math.min(currentIdx, maxIdx())), { passive: true });
+</script>

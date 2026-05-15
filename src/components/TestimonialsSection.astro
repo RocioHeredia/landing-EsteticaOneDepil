@@ -1,0 +1,308 @@
+---
+import { testimonios } from '../data/testimonials';
+---
+
+<section id="testimonios" class="testimonials-section">
+  <div class="testimonials-container">
+
+    <div class="testimonials-header">
+      <p class="section-label">Testimonios</p>
+      <h2 class="h-xl testimonials-title">
+        Lo que dicen<br />nuestros clientes.
+      </h2>
+    </div>
+
+    <!-- Carousel -->
+    <div class="carousel-wrap">
+
+      <button class="carousel-btn" id="test-prev" aria-label="Anterior">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+
+      <div class="carousel-viewport" id="test-viewport">
+        <div class="carousel-track" id="test-track">
+          {testimonios.map(t => (
+            <div class="carousel-item">
+              <article class="testimonial-card">
+
+                <div class="stars" aria-label={`${t.estrellas} estrellas`}>
+                  {Array.from({ length: t.estrellas }).map(() => (
+                    <span class="material-symbols-outlined star-icon" aria-hidden="true">star</span>
+                  ))}
+                </div>
+
+                <blockquote class="testimonial-text">
+                  <p>"{t.texto}"</p>
+                </blockquote>
+
+                <footer class="testimonial-author">
+                  <div class="author-avatar" aria-hidden="true">
+                    {t.nombre.charAt(0).toUpperCase()}
+                  </div>
+                  <div>
+                    <p class="author-name">{t.nombre}</p>
+                    <p class="author-treatment">{t.tratamiento}</p>
+                  </div>
+                </footer>
+
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button class="carousel-btn" id="test-next" aria-label="Siguiente">
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+
+    </div>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="test-dots" aria-hidden="true"></div>
+
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    background-color: #ffffff;
+    padding: clamp(5rem, 10vw, 9rem) 0;
+  }
+
+  .testimonials-container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .testimonials-container { padding: 0 5rem; }
+  }
+
+  .testimonials-header { margin-bottom: 3.5rem; }
+
+  .testimonials-title {
+    color: #1a1c1c;
+    margin-top: 1rem;
+  }
+
+  /* ── Carousel wrapper ── */
+  .carousel-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .carousel-btn {
+    background: none;
+    border: 1px solid #d1c5b4;
+    border-radius: 0.125rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #1a1c1c;
+    transition: all 0.2s ease;
+  }
+  .carousel-btn:hover:not(:disabled) {
+    background: #775a19;
+    border-color: #775a19;
+    color: #ffffff;
+  }
+  .carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .carousel-btn .material-symbols-outlined { font-size: 1.125rem; }
+
+  /* ── Viewport & track ── */
+  .carousel-viewport {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .carousel-item {
+    flex: 0 0 100%;
+  }
+  @media (min-width: 768px) {
+    .carousel-item { flex: 0 0 calc(50% - 0.75rem); }
+  }
+  @media (min-width: 1024px) {
+    .carousel-item { flex: 0 0 calc(33.333% - 1rem); }
+  }
+
+  /* ── Testimonial card ── */
+  .testimonial-card {
+    height: 100%;
+    background-color: #f3f3f4;
+    border-radius: 0.125rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border: 1px solid #e8e8e8;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .testimonial-card:hover {
+    border-color: #d1c5b4;
+    box-shadow: 0 8px 32px rgba(119, 90, 25, 0.07);
+  }
+
+  .stars {
+    display: flex;
+    gap: 0.125rem;
+  }
+  .star-icon {
+    font-size: 1rem;
+    color: #775a19;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .testimonial-text {
+    margin: 0;
+    flex: 1;
+  }
+  .testimonial-text p {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.75;
+    color: #1a1c1c;
+    margin: 0;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #d1c5b4;
+  }
+
+  .author-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: #e9c176;
+    color: #261900;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a1c1c;
+    margin: 0 0 0.125rem 0;
+  }
+
+  .author-treatment {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: #775a19;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Dots ── */
+  .carousel-dots {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  const track    = document.getElementById('test-track');
+  const viewport = document.getElementById('test-viewport');
+  const prevBtn  = document.getElementById('test-prev') as HTMLButtonElement;
+  const nextBtn  = document.getElementById('test-next') as HTMLButtonElement;
+  const dotsEl   = document.getElementById('test-dots');
+  const items    = track?.querySelectorAll('.carousel-item') ?? [];
+  const total    = items.length;
+  let currentIdx = 0;
+
+  function getVisible(): number {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768)  return 2;
+    return 1;
+  }
+
+  function maxIdx(): number {
+    return Math.max(0, total - getVisible());
+  }
+
+  function goTo(index: number) {
+    currentIdx = Math.max(0, Math.min(index, maxIdx()));
+    const card = items[currentIdx] as HTMLElement | undefined;
+    if (card && track) {
+      (track as HTMLElement).style.transform = `translateX(-${card.offsetLeft}px)`;
+    }
+    updateButtons();
+    updateDots();
+  }
+
+  function updateButtons() {
+    if (prevBtn) prevBtn.disabled = currentIdx === 0;
+    if (nextBtn) nextBtn.disabled = currentIdx >= maxIdx();
+  }
+
+  function updateDots() {
+    dotsEl?.querySelectorAll('.t-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIdx);
+    });
+  }
+
+  function buildDots() {
+    if (!dotsEl) return;
+    dotsEl.innerHTML = Array.from({ length: total })
+      .map((_, i) => `<button class="t-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Testimonio ${i + 1}" style="width:.5rem;height:.5rem;border-radius:50%;background:#d1c5b4;border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s"></button>`)
+      .join('');
+    dotsEl.querySelectorAll('.t-dot').forEach(dot => {
+      dot.addEventListener('click', () => goTo(parseInt((dot as HTMLElement).dataset.i ?? '0')));
+    });
+  }
+
+  // Init
+  buildDots();
+  updateButtons();
+
+  // Style active dot via JS (can't use :global easily for dynamic elements)
+  const dotStyle = document.createElement('style');
+  dotStyle.textContent = '.t-dot.active { background: #775a19 !important; transform: scale(1.35); }';
+  document.head.appendChild(dotStyle);
+
+  prevBtn?.addEventListener('click', () => goTo(currentIdx - 1));
+  nextBtn?.addEventListener('click', () => goTo(currentIdx + 1));
+
+  // Touch swipe
+  let touchStartX = 0;
+  viewport?.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  viewport?.addEventListener('touchend', e => {
+    const delta = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(delta) < 40) return;
+    goTo(delta > 0 ? currentIdx + 1 : currentIdx - 1);
+  }, { passive: true });
+
+  // Reposition on resize
+  window.addEventListener('resize', () => goTo(Math.min(currentIdx, maxIdx())), { passive: true });
+</script>

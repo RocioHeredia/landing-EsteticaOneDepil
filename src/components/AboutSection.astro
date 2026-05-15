@@ -1,0 +1,173 @@
+---
+const WHATSAPP_URL = 'https://wa.me/5492646725551?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20tratamientos';
+
+const valueProps = [
+  {
+    icon: 'person',
+    titulo: 'Asesoramiento personalizado',
+    descripcion: 'Te guiamos en cada paso para encontrar el tratamiento ideal según tu piel y tus objetivos.',
+  },
+  {
+    icon: 'workspace_premium',
+    titulo: 'Profesionales que te acompañan',
+    descripcion: 'Equipo altamente capacitado con la mejor tecnología para brindarte los mejores resultados.',
+  },
+  {
+    icon: 'spa',
+    titulo: 'Cambios naturales y sin cirugía',
+    descripcion: 'Técnicas no invasivas que realzan tu belleza natural estimulando los procesos propios de tu cuerpo.',
+  },
+];
+---
+
+<section id="sobre-nosotros" class="about-section">
+  <div class="about-container">
+
+    <!-- Columna texto -->
+    <div class="about-text">
+      <p class="section-label">Sobre nosotros</p>
+      <h2 class="h-xl about-heading">
+        Un nuevo concepto<br />al servicio de la belleza.
+      </h2>
+      <p class="about-body">
+        One Depil es un nuevo concepto al servicio del cuidado de la belleza.
+        Somos expertos en depilación láser definitiva y tratamientos estéticos
+        corporales y faciales para mujeres y hombres. Contamos con la mejor
+        tecnología y profesionales altamente capacitados para brindarte el
+        mejor servicio y obtener los mejores resultados.
+      </p>
+      <a href="#contacto" class="about-cta">
+        Pedir turno
+      </a>
+    </div>
+
+    <!-- Columna value props -->
+    <div class="about-props">
+      {valueProps.map(prop => (
+        <div class="prop-card">
+          <span class="material-symbols-outlined prop-icon" aria-hidden="true">
+            {prop.icon}
+          </span>
+          <div class="prop-text">
+            <h3 class="prop-title">{prop.titulo}</h3>
+            <p class="prop-desc">{prop.descripcion}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background-color: #ffffff;
+    padding: clamp(5rem, 10vw, 9rem) 0;
+  }
+
+  .about-container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .about-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      padding: 0 5rem;
+      align-items: start;
+    }
+  }
+
+  .about-heading {
+    color: #1a1c1c;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #4e4639;
+    margin-bottom: 2.5rem;
+    max-width: 48ch;
+  }
+
+  .about-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.875rem 2.25rem;
+    background-color: #775a19;
+    color: #ffffff;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0.125rem;
+    transition: background-color 0.25s ease;
+  }
+  .about-cta:hover {
+    background-color: #c5a059;
+  }
+  @media (max-width: 1023px) {
+    .about-cta {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+    }
+  }
+
+  /* Value Props */
+  .about-props {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .about-props {
+      padding-top: 3.5rem;
+    }
+  }
+
+  .prop-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #d1c5b4;
+  }
+  .prop-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .prop-icon {
+    font-size: 1.5rem;
+    color: #775a19;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .prop-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #1a1c1c;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .prop-desc {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #4e4639;
+    margin: 0;
+  }
+</style>

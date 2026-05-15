@@ -1,0 +1,426 @@
+---
+import { categorias } from '../data/treatments';
+
+const MAPS_URL = 'https://www.google.com/maps/place/One+Depil/@-31.5194688,-68.5795938,18z/';
+const WHATSAPP_NUMBER = '5492646725551';
+
+const formCategorias = categorias.map(c => ({
+  id: c.id,
+  nombre: c.nombre,
+  tratamientos: c.tratamientos.map(t => t.nombre),
+}));
+---
+
+<section id="contacto" class="contact-section">
+  <div class="contact-bg" aria-hidden="true"></div>
+
+  <div class="contact-container">
+    <div class="contact-content">
+
+      <!-- Columna texto -->
+      <div class="contact-text">
+        <p class="contact-eyebrow">Contacto</p>
+        <h2 class="h-xl contact-title">
+          ¿Lista/o para tu<br />transformación?
+        </h2>
+        <p class="contact-tagline">Porque cuidarte es quererte.</p>
+        <p class="contact-body">
+          Completá el formulario y solicita tu turno a nuestro WhatsApp.
+          Te respondemos a la brevedad.
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <span class="material-symbols-outlined contact-info-icon" aria-hidden="true">schedule</span>
+            <div>
+              <p class="info-label">Horarios</p>
+              <p class="info-value">Lun – Vie: 9:00 – 20:00</p>
+              <p class="info-value">Sábado: 9:00 – 15:00</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="material-symbols-outlined contact-info-icon" aria-hidden="true">location_on</span>
+            <div>
+              <p class="info-label">Ubicación</p>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="info-link">
+                San Juan, Argentina →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna formulario -->
+      <form id="contact-form" class="contact-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="cf-nombre">Nombre completo</label>
+            <input
+              class="form-input"
+              type="text"
+              id="cf-nombre"
+              name="nombre"
+              placeholder="Tu nombre"
+              autocomplete="name"
+            />
+            <p class="form-error" id="err-nombre">Ingresá tu nombre.</p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="cf-telefono">Teléfono</label>
+            <input
+              class="form-input"
+              type="tel"
+              id="cf-telefono"
+              name="telefono"
+              placeholder="Ej: 2646 123456"
+              autocomplete="tel"
+            />
+            <p class="form-error" id="err-telefono">Ingresá tu teléfono.</p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cf-categoria">Tipo de tratamiento</label>
+          <div class="select-wrap">
+            <select class="form-input form-select" id="cf-categoria" name="categoria">
+              <option value="">Seleccioná una categoría</option>
+              {formCategorias.map(c => (
+                <option value={c.id}>{c.nombre}</option>
+              ))}
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <span class="material-symbols-outlined">expand_more</span>
+            </span>
+          </div>
+          <p class="form-error" id="err-categoria">Seleccioná un tipo de tratamiento.</p>
+        </div>
+
+        <div class="form-field" id="field-tratamiento" style="display:none">
+          <label class="form-label" for="cf-tratamiento">Tratamiento</label>
+          <div class="select-wrap">
+            <select class="form-input form-select" id="cf-tratamiento" name="tratamiento">
+              <option value="">Seleccioná el tratamiento</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <span class="material-symbols-outlined">expand_more</span>
+            </span>
+          </div>
+          <p class="form-error" id="err-tratamiento">Seleccioná el tratamiento deseado.</p>
+        </div>
+
+        <button type="submit" class="form-submit">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          Pedir turno por WhatsApp
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    position: relative;
+    background-color: #775a19;
+    padding: clamp(5rem, 10vw, 9rem) 0;
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(233, 193, 118, 0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(38, 25, 0, 0.3) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .contact-container {
+    position: relative;
+    z-index: 1;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .contact-container { padding: 0 5rem; }
+  }
+
+  .contact-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .contact-content {
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+  }
+
+  /* ── Columna texto ── */
+  .contact-eyebrow {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e9c176;
+    margin: 0 0 1rem 0;
+  }
+
+  .contact-title {
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-tagline {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.0625rem;
+    font-style: italic;
+    color: #e9c176;
+    margin: 0 0 1rem 0;
+  }
+
+  .contact-body {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.68);
+    margin: 0 0 2rem 0;
+    max-width: 44ch;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  .contact-info-icon {
+    font-size: 1.125rem;
+    color: #e9c176;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .info-label {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0 0 0.2rem 0;
+  }
+
+  .info-value {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .info-link {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: #e9c176;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .info-link:hover { color: #ffffff; }
+
+  /* ── Formulario ── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .form-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.125rem;
+    padding: 0.875rem 1rem;
+    color: #ffffff;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+  .form-input:focus {
+    outline: none;
+    border-color: #ffdea5;
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .form-input.error { border-color: #fca5a5; }
+
+  /* Select */
+  .select-wrap {
+    position: relative;
+  }
+
+  .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 2.75rem;
+  }
+
+  .select-chevron {
+    position: absolute;
+    right: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+  }
+  .select-chevron .material-symbols-outlined { font-size: 1.125rem; }
+
+  /* Errors */
+  .form-error {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: #fca5a5;
+    margin: 0;
+    display: none;
+  }
+  .form-error.visible { display: block; }
+
+  /* Submit */
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 2.25rem;
+    background-color: #3d2e0d;
+    color: #ffffff;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0.125rem;
+    cursor: pointer;
+    transition: background-color 0.25s;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+  .form-submit:hover {
+    background-color: #775a19;
+  }
+  .form-submit .material-symbols-outlined { font-size: 1rem; }
+</style>
+
+<script define:vars={{ formCategorias, WHATSAPP_NUMBER }}>
+  const form              = document.getElementById('contact-form');
+  const inputNombre       = document.getElementById('cf-nombre');
+  const inputTelefono     = document.getElementById('cf-telefono');
+  const selectCategoria   = document.getElementById('cf-categoria');
+  const fieldTratamiento  = document.getElementById('field-tratamiento');
+  const selectTratamiento = document.getElementById('cf-tratamiento');
+
+  const CATS_CON_TRATAMIENTO = ['faciales', 'corporales'];
+
+  selectCategoria?.addEventListener('change', () => {
+    clearError('err-categoria');
+    const catId = selectCategoria.value;
+    const cat   = formCategorias.find(c => c.id === catId);
+
+    if (cat && CATS_CON_TRATAMIENTO.includes(catId)) {
+      selectTratamiento.innerHTML =
+        '<option value="">Seleccioná el tratamiento</option>' +
+        cat.tratamientos.map(t => `<option value="${t}">${t}</option>`).join('');
+      fieldTratamiento.style.display = 'flex';
+    } else {
+      selectTratamiento.innerHTML = '<option value="">Seleccioná el tratamiento</option>';
+      fieldTratamiento.style.display = 'none';
+    }
+  });
+
+  inputNombre?.addEventListener('input',       () => clearError('err-nombre'));
+  inputTelefono?.addEventListener('input',     () => clearError('err-telefono'));
+  selectTratamiento?.addEventListener('change',() => clearError('err-tratamiento'));
+
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const nombre    = inputNombre.value.trim();
+    const telefono  = inputTelefono.value.trim();
+    const catId     = selectCategoria.value;
+    const catNombre = formCategorias.find(c => c.id === catId)?.nombre ?? '';
+    const tratamiento = selectTratamiento.value;
+    const necesitaTratamiento = CATS_CON_TRATAMIENTO.includes(catId);
+
+    let valid = true;
+    if (!nombre)   { showError('err-nombre');    setError(inputNombre);      valid = false; }
+    if (!telefono) { showError('err-telefono');  setError(inputTelefono);    valid = false; }
+    if (!catId)    { showError('err-categoria'); setError(selectCategoria);  valid = false; }
+    if (necesitaTratamiento && !tratamiento) {
+      showError('err-tratamiento'); setError(selectTratamiento); valid = false;
+    }
+
+    if (!valid) return;
+
+    const detalle = necesitaTratamiento ? tratamiento : catNombre;
+    const mensaje =
+      `Hola! Mi nombre es ${nombre} y mi número de teléfono es ${telefono}. ` +
+      `Quisiera pedir un turno para ${detalle}. ¡Muchas gracias!`;
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`,
+      '_blank'
+    );
+  });
+
+  function showError(id) {
+    document.getElementById(id)?.classList.add('visible');
+  }
+  function clearError(id) {
+    document.getElementById(id)?.classList.remove('visible');
+  }
+  function setError(el) {
+    el?.classList.add('error');
+    el?.addEventListener('input', () => el.classList.remove('error'), { once: true });
+    el?.addEventListener('change', () => el.classList.remove('error'), { once: true });
+  }
+</script>
